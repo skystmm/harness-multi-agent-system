@@ -1,0 +1,230 @@
+{
+  "start_time": "2026-03-31T17:14:36.003383",
+  "tests": [
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "\n============================================================"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "🚀 Harness 全功能可视化测试开始"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "📅 时间：2026-03-31 17:14:36"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "🌐 API: http://localhost:8000"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "============================================================\n"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "测试 1: API 健康检查"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "error",
+      "message": "✗ API 健康检查失败：<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "测试 2: 任务管理"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "error",
+      "message": "✗ 任务管理测试失败：<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "测试 3: WebSocket 连接"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "error",
+      "message": "✗ WebSocket 测试失败：Multiple exceptions: [Errno 111] Connect call failed ('::1', 8000, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 8000)"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "测试 4: 通知系统"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "error",
+      "message": "✗ 通知系统测试失败：<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "测试 5: Coordinator 功能"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "error",
+      "message": "✗ Coordinator 测试失败：<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "测试 6: 浏览器自动化"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "warning",
+      "message": "⚠ Playwright 未安装，跳过浏览器测试"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "\n============================================================"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "📊 测试报告"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "总测试数：6"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "success",
+      "message": "✓ 通过：1"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "error",
+      "message": "✗ 失败：5"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "info",
+      "message": "\n📸 截图数量：0"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "error",
+      "message": "\n❌ 错误列表:"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "error",
+      "message": "  - API health: <urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "error",
+      "message": "  - Task management: <urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "error",
+      "message": "  - WebSocket: Multiple exceptions: [Errno 111] Connect call failed ('::1', 8000, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 8000)"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "error",
+      "message": "  - Notifications: <urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "timestamp": "17:14:36",
+      "level": "error",
+      "message": "  - Coordinator: <urlopen error [Errno 111] Connection refused>"
+    }
+  ],
+  "screenshots": [],
+  "errors": [
+    "API health: <urlopen error [Errno 111] Connection refused>",
+    "Task management: <urlopen error [Errno 111] Connection refused>",
+    "WebSocket: Multiple exceptions: [Errno 111] Connect call failed ('::1', 8000, 0, 0), [Errno 111] Connect call failed ('127.0.0.1', 8000)",
+    "Notifications: <urlopen error [Errno 111] Connection refused>",
+    "Coordinator: <urlopen error [Errno 111] Connection refused>"
+  ],
+  "end_time": "2026-03-31T17:14:36.053598",
+  "summary": {
+    "total": 6,
+    "passed": 1,
+    "failed": 5,
+    "success_rate": "16.7%"
+  }
+}

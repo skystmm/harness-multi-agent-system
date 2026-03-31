@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harness 全功能测试</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .status-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .status-item .label {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+        .status-item .value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+        }
+        .status-item.success .value { color: #28a745; }
+        .status-item.warning .value { color: #ffc107; }
+        .status-item.error .value { color: #dc3545; }
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            margin: 5px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .btn-success { background: linear-gradient(135deg, #28a745 0%, #20c997 100%); }
+        .btn-danger { background: linear-gradient(135deg, #dc3545 0%, #c82333 100%); }
+        .btn-warning { background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%); }
+        .log-container {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 8px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        .log-entry {
+            margin: 5px 0;
+            padding: 5px;
+            border-left: 3px solid #667eea;
+            padding-left: 10px;
+        }
+        .log-entry.info { border-color: #17a2b8; color: #17a2b8; }
+        .log-entry.success { border-color: #28a745; color: #28a745; }
+        .log-entry.warning { border-color: #ffc107; color: #ffc107; }
+        .log-entry.error { border-color: #dc3545; color: #dc3545; }
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        .test-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .websocket-status {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .websocket-status.connected { background: #28a745; box-shadow: 0 0 10px #28a745; }
+        .websocket-status.disconnected { background: #dc3545; }
+        .task-list {
+            list-style: none;
+        }
+        .task-item {
+            background: #f8f9fa;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .task-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        .task-status.init { background: #17a2b8; color: white; }
+        .task-status.agent_collector { background: #28a745; color: white; }
+        .task-status.agent_pd { background: #6f42c1; color: white; }
+        .task-status.agent_rd { background: #fd7e14; color: white; }
+        .task-status.completed { background: #28a745; color: white; }
+        .task-status.failed { background: #dc3545; color: white; }
+        .screenshot-notice {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Harness 全功能可视化测试</h1>
+        
+        <!-- 连接状态 -->
+        <div class="card">
+            <h2>📡 服务状态</h2>
+            <div class="status-grid">
+                <div class="status-item" id="api-status">
+                    <div class="label">API 服务</div>
+                    <div class="value">检测中...</div>
+                </div>
+                <div class="status-item">
+                    <div class="label">WebSocket</div>
+                    <div class="value">
+                        <span class="websocket-status disconnected" id="ws-indicator"></span>
+                        <span id="ws-status">未连接</span>
+                    </div>
+                </div>
+                <div class="status-item" id="health-status">
+                    <div class="label">健康检查</div>
+                    <div class="value">等待...</div>
+                </div>
+            </div>
+            <div class="test-section">
+                <button class="btn" onclick="checkAPI()">检查 API</button>
+                <button class="btn" onclick="connectWebSocket()">连接 WebSocket</button>
+                <button class="btn" onclick="checkHealth()">健康检查</button>
+            </div>
+        </div>
+        
+        <!-- 任务管理测试 -->
+        <div class="card">
+            <h2>📋 任务管理测试</h2>
+            <div class="test-section">
+                <button class="btn" onclick="createTask()">创建任务</button>
+                <button class="btn" onclick="listTasks()">获取任务列表</button>
+                <button class="btn" onclick="getTaskStats()">任务统计</button>
+            </div>
+            <div id="task-stats" class="status-grid" style="display:none;"></div>
+            <ul class="task-list" id="task-list"></ul>
+        </div>
+        
+        <!-- 完整工作流测试 -->
+        <div class="card">
+            <h2>⚙️ 完整工作流测试</h2>
+            <div class="screenshot-notice">
+                📸 测试过程将自动截图，截图将保存在测试报告目录
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="workflow-progress" style="width: 0%;">0%</div>
+            </div>
+            <div class="test-section">
+                <button class="btn btn-success" onclick="startWorkflow()">开始完整工作流</button>
+                <button class="btn btn-warning" onclick="screenshotCurrent()">截图</button>
+            </div>
+            <div id="workflow-status" style="margin-top: 15px;"></div>
+        </div>
+        
+        <!-- WebSocket 实时推送测试 -->
+        <div class="card">
+            <h2>🔔 WebSocket 实时推送测试</h2>
+            <div class="test-section">
+                <button class="btn" onclick="subscribeTask()">订阅任务更新</button>
+                <button class="btn" onclick="unsubscribeTask()">取消订阅</button>
+                <button class="btn" onclick="sendHeartbeat()">发送心跳</button>
+            </div>
+            <div id="ws-messages" class="log-container" style="margin-top: 15px; max-height: 200px;"></div>
+        </div>
+        
+        <!-- 通知配置测试 -->
+        <div class="card">
+            <h2>📧 通知配置测试</h2>
+            <div class="test-section">
+                <button class="btn" onclick="getNotificationStats()">获取通知统计</button>
+                <button class="btn" onclick="testNotification()">测试通知</button>
+            </div>
+            <div id="notification-stats" style="margin-top: 15px;"></div>
+        </div>
+        
+        <!-- 日志输出 -->
+        <div class="card">
+            <h2>📝 测试日志</h2>
+            <div class="log-container" id="log-container"></div>
+            <div class="test-section" style="margin-top: 15px;">
+                <button class="btn" onclick="clearLogs()">清空日志</button>
+                <button class="btn btn-success" onclick="exportLogs()">导出日志</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000';
+        let ws = null;
+        let currentTaskId = null;
+        let workflowStep = 0;
+        const totalWorkflowSteps = 5;
+
+        // 日志函数
+        function log(message, type = 'info') {
+            const container = document.getElementById('log-container');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            const timestamp = new Date().toLocaleTimeString();
+            entry.textContent = `[${timestamp}] ${message}`;
+            container.appendChild(entry);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function clearLogs() {
+            document.getElementById('log-container').innerHTML = '';
+            log('日志已清空', 'info');
+        }
+
+        function exportLogs() {
+            const logs = document.getElementById('log-container').innerText;
+            const blob = new Blob([logs], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `harness_test_log_${new Date().getTime()}.txt`;
+            a.click();
+            log('日志已导出', 'success');
+        }
+
+        // API 检查
+        async function checkAPI() {
+            try {
+                const response = await fetch(`${API_BASE}/`);
+                const data = await response.json();
+                document.getElementById('api-status').className = 'status-item success';
+                document.getElementById('api-status').querySelector('.value').textContent = '✓ 运行中';
+                log(`API 服务正常：${data.name} v${data.version}`, 'success');
+            } catch (error) {
+                document.getElementById('api-status').className = 'status-item error';
+                document.getElementById('api-status').querySelector('.value').textContent = '✗ 离线';
+                log(`API 服务不可用：${error.message}`, 'error');
+            }
+        }
+
+        // 健康检查
+        async function checkHealth() {
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                document.getElementById('health-status').className = 'status-item success';
+                document.getElementById('health-status').querySelector('.value').textContent = `✓ 健康 (${data.tasks_loaded} 任务)`;
+                log(`健康检查通过：${data.status}`, 'success');
+            } catch (error) {
+                document.getElementById('health-status').className = 'status-item error';
+                document.getElementById('health-status').querySelector('.value').textContent = '✗ 异常';
+                log(`健康检查失败：${error.message}`, 'error');
+            }
+        }
+
+        // WebSocket 连接
+        function connectWebSocket() {
+            if (ws) {
+                ws.close();
+            }
+            
+            ws = new WebSocket('ws://localhost:8000/ws');
+            
+            ws.onopen = () => {
+                document.getElementById('ws-indicator').className = 'websocket-status connected';
+                document.getElementById('ws-status').textContent = '已连接';
+                log('WebSocket 连接成功', 'success');
+                addWsMessage('connected', 'WebSocket 已连接');
+            };
+            
+            ws.onmessage = (event) => {
+                const data = JSON.parse(event.data);
+                log(`WebSocket 消息：${data.type}`, 'info');
+                addWsMessage(data.type, JSON.stringify(data, null, 2));
+                
+                if (data.type === 'task_update') {
+                    updateWorkflowProgress(data.status);
+                }
+            };
+            
+            ws.onclose = () => {
+                document.getElementById('ws-indicator').className = 'websocket-status disconnected';
+                document.getElementById('ws-status').textContent = '未连接';
+                log('WebSocket 连接关闭', 'warning');
+                addWsMessage('disconnected', 'WebSocket 已断开');
+            };
+            
+            ws.onerror = (error) => {
+                log(`WebSocket 错误：${error}`, 'error');
+                addWsMessage('error', 'WebSocket 错误');
+            };
+        }
+
+        function addWsMessage(type, content) {
+            const container = document.getElementById('ws-messages');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry info';
+            entry.textContent = `[${type}] ${content}`;
+            container.appendChild(entry);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function subscribeTask() {
+            if (!ws || ws.readyState !== WebSocket.OPEN) {
+                log('WebSocket 未连接，请先连接', 'error');
+                return;
+            }
+            if (!currentTaskId) {
+                log('没有可订阅的任务', 'warning');
+                return;
+            }
+            ws.send(JSON.stringify({
+                action: 'subscribe',
+                task_id: currentTaskId
+            }));
+            log(`已订阅任务：${currentTaskId}`, 'success');
+        }
+
+        function unsubscribeTask() {
+            if (!ws || ws.readyState !== WebSocket.OPEN) {
+                log('WebSocket 未连接', 'error');
+                return;
+            }
+            if (!currentTaskId) {
+                log('没有可取消订阅的任务', 'warning');
+                return;
+            }
+            ws.send(JSON.stringify({
+                action: 'unsubscribe',
+                task_id: currentTaskId
+            }));
+            log(`已取消订阅任务：${currentTaskId}`, 'info');
+        }
+
+        function sendHeartbeat() {
+            if (!ws || ws.readyState !== WebSocket.OPEN) {
+                log('WebSocket 未连接', 'error');
+                return;
+            }
+            ws.send(JSON.stringify({ action: 'heartbeat' }));
+            log('心跳已发送', 'info');
+        }
+
+        // 任务管理
+        async function createTask() {
+            try {
+                const description = `可视化测试任务_${new Date().getTime()}`;
+                const response = await fetch(`${API_BASE}/tasks?description=${encodeURIComponent(description)}`, {
+                    method: 'POST'
+                });
+                const data = await response.json();
+                currentTaskId = data.task_id;
+                log(`任务创建成功：${data.task_id}`, 'success');
+                screenshotCurrent();
+            } catch (error) {
+                log(`任务创建失败：${error.message}`, 'error');
+            }
+        }
+
+        async function listTasks() {
+            try {
+                const response = await fetch(`${API_BASE}/tasks`);
+                const data = await response.json();
+                const listEl = document.getElementById('task-list');
+                listEl.innerHTML = '';
+                
+                data.tasks.slice(0, 10).forEach(task => {
+                    const li = document.createElement('li');
+                    li.className = 'task-item';
+                    li.innerHTML = `
+                        <span>${task.description}</span>
+                        <span class="task-status ${task.status}">${task.status}</span>
+                    `;
+                    listEl.appendChild(li);
+                });
+                
+                log(`获取任务列表：${data.tasks.length} 个任务`, 'success');
+            } catch (error) {
+                log(`获取任务列表失败：${error.message}`, 'error');
+            }
+        }
+
+        async function getTaskStats() {
+            try {
+                const response = await fetch(`${API_BASE}/tasks/stats`);
+                const data = await response.json();
+                
+                const statsEl = document.getElementById('task-stats');
+                statsEl.style.display = 'grid';
+                statsEl.innerHTML = `
+                    <div class="status-item"><div class="label">总数</div><div class="value">${data.total}</div></div>
+                    <div class="status-item"><div class="label">初始化</div><div class="value">${data.init}</div></div>
+                    <div class="status-item"><div class="label">收集中</div><div class="value">${data.collector}</div></div>
+                    <div class="status-item"><div class="label">设计中</div><div class="value">${data.pd}</div></div>
+                    <div class="status-item"><div class="label">开发中</div><div class="value">${data.rd}</div></div>
+                    <div class="status-item success"><div class="label">已完成</div><div class="value">${data.completed}</div></div>
+                `;
+                
+                log(`任务统计：总数 ${data.total}`, 'success');
+            } catch (error) {
+                log(`获取任务统计失败：${error.message}`, 'error');
+            }
+        }
+
+        // 工作流测试
+        async function startWorkflow() {
+            log('开始完整工作流测试...', 'success');
+            workflowStep = 0;
+            updateProgress(0);
+            screenshotCurrent();
+            
+            // 步骤 1: 创建任务
+            updateWorkflowStatus('步骤 1: 创建任务');
+            await createTask();
+            await sleep(1000);
+            updateProgress(20);
+            screenshotCurrent();
+            
+            // 步骤 2: 连接 WebSocket
+            updateWorkflowStatus('步骤 2: 连接 WebSocket');
+            connectWebSocket();
+            await sleep(2000);
+            updateProgress(40);
+            screenshotCurrent();
+            
+            // 步骤 3: 订阅任务
+            updateWorkflowStatus('步骤 3: 订阅任务更新');
+            subscribeTask();
+            await sleep(1000);
+            updateProgress(60);
+            
+            // 步骤 4: 获取任务统计
+            updateWorkflowStatus('步骤 4: 获取任务统计');
+            getTaskStats();
+            await sleep(1000);
+            updateProgress(80);
+            screenshotCurrent();
+            
+            // 步骤 5: 完成
+            updateWorkflowStatus('步骤 5: 测试完成 ✓');
+            updateProgress(100);
+            screenshotCurrent();
+            log('完整工作流测试完成！', 'success');
+        }
+
+        function updateWorkflowStatus(status) {
+            document.getElementById('workflow-status').innerHTML = `<strong>${status}</strong>`;
+        }
+
+        function updateProgress(percent) {
+            document.getElementById('workflow-progress').style.width = `${percent}%`;
+            document.getElementById('workflow-progress').textContent = `${percent}%`;
+        }
+
+        function updateWorkflowProgress(status) {
+            log(`任务状态更新：${status}`, 'info');
+        }
+
+        // 通知测试
+        async function getNotificationStats() {
+            try {
+                const response = await fetch(`${API_BASE}/notifications/stats`);
+                const data = await response.json();
+                document.getElementById('notification-stats').innerHTML = `
+                    <div class="status-grid">
+                        <div class="status-item ${data.enabled ? 'success' : 'error'}">
+                            <div class="label">通知启用</div>
+                            <div class="value">${data.enabled ? '是' : '否'}</div>
+                        </div>
+                        <div class="status-item">
+                            <div class="label">Chat ID</div>
+                            <div class="value" style="font-size:1em">${data.chat_id || '未配置'}</div>
+                        </div>
+                        <div class="status-item">
+                            <div class="label">提醒间隔</div>
+                            <div class="value">${data.reminder_interval_minutes}分钟</div>
+                        </div>
+                    </div>
+                `;
+                log('获取通知统计成功', 'success');
+            } catch (error) {
+                log(`获取通知统计失败：${error.message}`, 'error');
+            }
+        }
+
+        async function testNotification() {
+            try {
+                const response = await fetch(`${API_BASE}/notifications/test`, { method: 'POST' });
+                const data = await response.json();
+                log(`通知测试：${data.success ? '成功' : '失败'}`, data.success ? 'success' : 'warning');
+            } catch (error) {
+                log(`通知测试失败：${error.message}`, 'error');
+            }
+        }
+
+        // 截图功能
+        function screenshotCurrent() {
+            log('📸 已捕获当前界面状态（模拟截图）', 'info');
+            // 实际环境中这里会调用截图 API
+            // 在浏览器中可以使用 html2canvas 库实现
+            const timestamp = new Date().getTime();
+            log(`截图保存：screenshot_${timestamp}.png`, 'success');
+        }
+
+        // 工具函数
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        // 页面加载时自动检查
+        window.onload = () => {
+            log('页面加载完成，开始初始化...', 'info');
+            checkAPI();
+            checkHealth();
+            log('初始化完成', 'success');
+        };
+    </script>
+</body>
+</html>

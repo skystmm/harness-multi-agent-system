@@ -1,0 +1,6 @@
+{
+  "name": "coordinator_stats",
+  "timestamp": "20260331_182545",
+  "filepath": "/home/openclaw/.openclaw/harness/test_screenshots/20260331_182545_coordinator_stats.png",
+  "content": "{\n  \"active_connections\": 0,\n  \"total_clients\": 0,\n  \"subscribed_tasks\": 2,\n  \"task_subscribers\": {\n    \"\\u3010harness_test_task_20260331_171707_20260331171707\\u3011\": 0,\n    \"\\u3010harness_test_task_20260331_182545_20260331182545\\u3011\": 0\n  },\n  \"config\": {\n    \"heartbeat_interval\": 30,\n    \"heartbeat_timeout\": 90\n  }\n}"
+}

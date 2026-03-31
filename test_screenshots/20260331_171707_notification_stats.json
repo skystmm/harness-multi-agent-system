@@ -1,0 +1,6 @@
+{
+  "name": "notification_stats",
+  "timestamp": "20260331_171707",
+  "filepath": "/home/openclaw/.openclaw/harness/test_screenshots/20260331_171707_notification_stats.png",
+  "content": "{\n  \"enabled\": true,\n  \"chat_id\": \"test_chat\",\n  \"task_events\": [\n    \"task_created\",\n    \"task_completed\",\n    \"task_failed\"\n  ],\n  \"reminder_enabled\": true,\n  \"reminder_interval_minutes\": 15,\n  \"message_history_count\": 0\n}"
+}

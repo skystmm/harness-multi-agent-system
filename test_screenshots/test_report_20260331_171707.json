@@ -1,0 +1,388 @@
+{
+  "start_time": "2026-03-31T17:17:07.250236",
+  "tests": [
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "\n============================================================"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "🚀 Harness 全功能可视化测试开始"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "📅 时间：2026-03-31 17:17:07"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "🌐 API: http://localhost:8000"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "============================================================\n"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "测试 1: API 健康检查"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "success",
+      "message": "✓ API 名称：Harness Backend"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "success",
+      "message": "✓ API 版本：1.0.0"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "success",
+      "message": "✓ 健康状态：healthy"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "success",
+      "message": "✓ 加载任务数：13"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "success",
+      "message": "📸 截图保存：20260331_171707_api_health.png"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "测试 2: 任务管理"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "success",
+      "message": "✓ 任务创建成功：【harness_test_task_20260331_171707_20260331171707】"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "success",
+      "message": "📸 截图保存：20260331_171707_task_created.png"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "success",
+      "message": "✓ 获取任务列表：14 个任务"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "✓ 任务统计:"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "  - 总数：0"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "  - 已完成：0"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "  - 进行中：0"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "success",
+      "message": "📸 截图保存：20260331_171707_task_stats.png"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "测试 3: WebSocket 连接"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "success",
+      "message": "✓ WebSocket 连接成功"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "success",
+      "message": "✓ 订阅任务：【harness_test_task_20260331_171707_20260331171707】"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "success",
+      "message": "✓ 收到消息：connected"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "success",
+      "message": "✓ 心跳已发送"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "success",
+      "message": "📸 截图保存：20260331_171707_websocket_test.png"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "测试 4: 通知系统"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "✓ 通知统计:"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "  - 启用：True"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "  - Chat ID: test_chat"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "  - 提醒间隔：15 分钟"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "success",
+      "message": "📸 截图保存：20260331_171707_notification_stats.png"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "error",
+      "message": "✗ 通知系统测试失败：HTTP 500: Internal Server Error"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "测试 5: Coordinator 功能"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "✓ WebSocket 统计:"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "  - 活跃连接：0"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "  - 订阅任务：1"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "success",
+      "message": "📸 截图保存：20260331_171707_coordinator_stats.png"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "测试 6: 浏览器自动化"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "warning",
+      "message": "⚠ Playwright 未安装，跳过浏览器测试"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "\n============================================================"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "📊 测试报告"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "============================================================"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "总测试数：6"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "success",
+      "message": "✓ 通过：5"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "error",
+      "message": "✗ 失败：1"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "\n📸 截图数量：6"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "  - api_health: N/A"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "  - task_created: N/A"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "  - task_stats: N/A"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "  - websocket_test: N/A"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "  - notification_stats: N/A"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "info",
+      "message": "  - coordinator_stats: N/A"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "error",
+      "message": "\n❌ 错误列表:"
+    },
+    {
+      "timestamp": "17:17:07",
+      "level": "error",
+      "message": "  - Notifications: HTTP 500: Internal Server Error"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "api_health",
+      "timestamp": "20260331_171707",
+      "filepath": "/home/openclaw/.openclaw/harness/test_screenshots/20260331_171707_api_health.png",
+      "content": "{\n  \"status\": \"healthy\",\n  \"tasks_loaded\": 13\n}"
+    },
+    {
+      "name": "task_created",
+      "timestamp": "20260331_171707",
+      "filepath": "/home/openclaw/.openclaw/harness/test_screenshots/20260331_171707_task_created.png",
+      "content": "{\n  \"task_id\": \"\\u3010harness_test_task_20260331_171707_20260331171707\\u3011\",\n  \"status\": \"init\",\n  \"message\": \"Task created successfully\"\n}"
+    },
+    {
+      "name": "task_stats",
+      "timestamp": "20260331_171707",
+      "filepath": "/home/openclaw/.openclaw/harness/test_screenshots/20260331_171707_task_stats.png",
+      "content": "{\n  \"error\": \"Task not found\"\n}"
+    },
+    {
+      "name": "websocket_test",
+      "timestamp": "20260331_171707",
+      "filepath": "/home/openclaw/.openclaw/harness/test_screenshots/20260331_171707_websocket_test.png",
+      "content": "WebSocket connection successful"
+    },
+    {
+      "name": "notification_stats",
+      "timestamp": "20260331_171707",
+      "filepath": "/home/openclaw/.openclaw/harness/test_screenshots/20260331_171707_notification_stats.png",
+      "content": "{\n  \"enabled\": true,\n  \"chat_id\": \"test_chat\",\n  \"task_events\": [\n    \"task_created\",\n    \"task_completed\",\n    \"task_failed\"\n  ],\n  \"reminder_enabled\": true,\n  \"reminder_interval_minutes\": 15,\n  \"message_history_count\": 0\n}"
+    },
+    {
+      "name": "coordinator_stats",
+      "timestamp": "20260331_171707",
+      "filepath": "/home/openclaw/.openclaw/harness/test_screenshots/20260331_171707_coordinator_stats.png",
+      "content": "{\n  \"active_connections\": 0,\n  \"total_clients\": 0,\n  \"subscribed_tasks\": 1,\n  \"task_subscribers\": {\n    \"\\u3010harness_test_task_20260331_171707_20260331171707\\u3011\": 0\n  },\n  \"config\": {\n    \"heartbeat_interval\": 30,\n    \"heartbeat_timeout\": 90\n  }\n}"
+    }
+  ],
+  "errors": [
+    "Notifications: HTTP 500: Internal Server Error"
+  ],
+  "end_time": "2026-03-31T17:17:07.368904",
+  "summary": {
+    "total": 6,
+    "passed": 5,
+    "failed": 1,
+    "success_rate": "83.3%"
+  }
+}

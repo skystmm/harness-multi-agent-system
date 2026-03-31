@@ -1,0 +1,6 @@
+{
+  "name": "api_health",
+  "timestamp": "20260331_171707",
+  "filepath": "/home/openclaw/.openclaw/harness/test_screenshots/20260331_171707_api_health.png",
+  "content": "{\n  \"status\": \"healthy\",\n  \"tasks_loaded\": 13\n}"
+}

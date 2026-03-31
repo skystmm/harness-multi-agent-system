@@ -1,0 +1,6 @@
+{
+  "name": "task_created",
+  "timestamp": "20260331_171707",
+  "filepath": "/home/openclaw/.openclaw/harness/test_screenshots/20260331_171707_task_created.png",
+  "content": "{\n  \"task_id\": \"\\u3010harness_test_task_20260331_171707_20260331171707\\u3011\",\n  \"status\": \"init\",\n  \"message\": \"Task created successfully\"\n}"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "coordinator_stats",
+  "timestamp": "20260331_171635",
+  "filepath": "/home/openclaw/.openclaw/harness/test_screenshots/20260331_171635_coordinator_stats.png",
+  "content": "{\n  \"active_connections\": 0,\n  \"total_clients\": 0,\n  \"subscribed_tasks\": 0,\n  \"task_subscribers\": {},\n  \"config\": {\n    \"heartbeat_interval\": 30,\n    \"heartbeat_timeout\": 90\n  }\n}"
+}
